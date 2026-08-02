@@ -26,6 +26,14 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "lvgl.h"
+#include "ili9488.h"
+#include "lvgl_port_display.h"
+#include "lvgl_port_touch.h"
+#include "MainScreen/ui.h"
+#include "OverlayAIScreen/ui.h"
+#include "OverlaySYSScreen/ui.h"
+#include "navigation_manager.h"
 
 /* USER CODE END Includes */
 
@@ -55,6 +63,13 @@ const osThreadAttr_t defaultTask_attributes = {
   .stack_size = 128 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
+/* Definitions for ui_task */
+osThreadId_t ui_taskHandle;
+const osThreadAttr_t ui_task_attributes = {
+  .name = "ui_task",
+  .stack_size = 4096 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -62,6 +77,7 @@ const osThreadAttr_t defaultTask_attributes = {
 /* USER CODE END FunctionPrototypes */
 
 void StartDefaultTask(void *argument);
+void ui_task_func(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -95,6 +111,9 @@ void MX_FREERTOS_Init(void) {
   /* creation of defaultTask */
   defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
 
+  /* creation of ui_task */
+  ui_taskHandle = osThreadNew(ui_task_func, NULL, &ui_task_attributes);
+
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
@@ -121,6 +140,49 @@ void StartDefaultTask(void *argument)
     osDelay(1);
   }
   /* USER CODE END StartDefaultTask */
+}
+
+/* USER CODE BEGIN Header_ui_task_func */
+/**
+* @brief Function implementing the ui_task thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_ui_task_func */
+__weak void ui_task_func(void *argument)
+{
+  /* USER CODE BEGIN ui_task_func */
+	(void)argument;
+
+	printf("project ACSE - UART Debug");
+
+	ILI9488_Init();
+
+	lv_init();
+
+	lv_tick_set_cb(HAL_GetTick);
+
+	lvgl_display_init();
+	lvgl_touchscreen_init();
+
+	ui_init();
+
+	ui_ScreenAI1_screen_init();
+	ui_ScreenAI2_screen_init();
+	ui_ScreenAI3_screen_init();
+	ui_ScreenAI4_screen_init();
+
+	ui_ScreenSYS1_screen_init();
+	ui_ScreenSYS2_screen_init();
+
+	navigation_manager_init();
+  /* Infinite loop */
+  for(;;)
+  {
+	lv_timer_handler();
+    osDelay(2);
+  }
+  /* USER CODE END ui_task_func */
 }
 
 /* Private application code --------------------------------------------------*/

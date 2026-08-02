@@ -1,0 +1,8 @@
+../Core/Src/navigation_manager.c:67:6:navigation_manager_init	8	static
+../Core/Src/navigation_manager.c:76:13:attach_gesture	16	static
+../Core/Src/navigation_manager.c:80:13:detach_gesture	16	static
+../Core/Src/navigation_manager.c:85:13:navigation_gesture_cb	32	static
+../Core/Src/navigation_manager.c:142:13:navigate_to_page	24	static
+../Core/Src/navigation_manager.c:164:13:enter_overlay_ai	16	static
+../Core/Src/navigation_manager.c:177:13:enter_overlay_system	16	static
+../Core/Src/navigation_manager.c:189:13:exit_overlay_to_main	24	static

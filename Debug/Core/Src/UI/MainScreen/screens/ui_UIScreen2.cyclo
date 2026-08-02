@@ -1,0 +1,4 @@
+../Middlewares/lvgl/src/core/lv_obj_style_gen.h:320:23:lv_obj_get_style_pad_top	1
+../Middlewares/lvgl/src/core/lv_obj_style_gen.h:356:23:lv_obj_get_style_pad_right	1
+../Core/Src/UI/MainScreen/screens/ui_UIScreen2.c:30:6:ui_UIScreen2_screen_init	4
+../Core/Src/UI/MainScreen/screens/ui_UIScreen2.c:208:6:ui_UIScreen2_screen_destroy	2

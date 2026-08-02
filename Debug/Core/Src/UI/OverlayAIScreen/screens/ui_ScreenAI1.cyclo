@@ -1,0 +1,6 @@
+../Middlewares/lvgl/src/core/lv_obj_style_gen.h:332:23:lv_obj_get_style_pad_bottom	1
+../Middlewares/lvgl/src/core/lv_obj_style_gen.h:344:23:lv_obj_get_style_pad_left	1
+../Middlewares/lvgl/src/core/lv_obj_style_gen.h:356:23:lv_obj_get_style_pad_right	1
+../Middlewares/lvgl/src/core/lv_obj_style_gen.h:708:23:lv_obj_get_style_border_width	1
+../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI1.c:19:6:ui_ScreenAI1_screen_init	1
+../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI1.c:109:6:ui_ScreenAI1_screen_destroy	2

@@ -29,6 +29,11 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <stdio.h>
+#include "lvgl.h"
+#include "ili9488.h"
+#include "lvgl_port_display.h"
+#include "lvgl_port_touch.h"
 
 /* USER CODE END Includes */
 
@@ -206,6 +211,11 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+int _write(int fd, char *ptr, int len)
+{
+	HAL_UART_Transmit(&hcom_uart[COM1], (uint8_t *)ptr, len, HAL_MAX_DELAY);
+	return len;
+}
 
 /* USER CODE END 4 */
 

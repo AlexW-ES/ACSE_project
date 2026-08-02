@@ -1,0 +1,2 @@
+../Core/Src/UI/MainScreen/screens/ui_UIScreen3.c:27:6:ui_UIScreen3_screen_init	1
+../Core/Src/UI/MainScreen/screens/ui_UIScreen3.c:159:6:ui_UIScreen3_screen_destroy	2

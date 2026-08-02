@@ -1,0 +1,2 @@
+../Core/Src/UI/OverlaySYSScreen/screens/ui_ScreenSYS2.c:18:6:ui_ScreenSYS2_screen_init	24	static
+../Core/Src/UI/OverlaySYSScreen/screens/ui_ScreenSYS2.c:80:6:ui_ScreenSYS2_screen_destroy	8	static

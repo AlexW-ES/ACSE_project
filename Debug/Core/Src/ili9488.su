@@ -1,0 +1,9 @@
+../Core/Src/ili9488.c:62:20:write_bus	16	static
+../Core/Src/ili9488.c:97:13:write_cmd	16	static,ignoring_inline_asm
+../Core/Src/ili9488.c:111:13:write_data	16	static,ignoring_inline_asm
+../Core/Src/ili9488.c:125:13:write_cmd_data	24	static
+../Core/Src/ili9488.c:134:6:ILI9488_Reset	8	static
+../Core/Src/ili9488.c:144:6:ILI9488_Init	96	static
+../Core/Src/ili9488.c:238:6:ILI9488_SetWindow	32	static,ignoring_inline_asm
+../Core/Src/ili9488.c:265:6:ILI9488_WritePixels	24	static,ignoring_inline_asm
+../Core/Src/ili9488.c:292:6:ILI9488_FillColor	24	static,ignoring_inline_asm

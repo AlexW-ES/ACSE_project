@@ -1,0 +1,2 @@
+../Core/Src/UI/MainScreen/screens/ui_UIScreen1.c:28:6:ui_UIScreen1_screen_init	32	static
+../Core/Src/UI/MainScreen/screens/ui_UIScreen1.c:169:6:ui_UIScreen1_screen_destroy	8	static

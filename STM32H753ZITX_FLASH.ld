@@ -175,6 +175,13 @@ SECTIONS
   }
 
   .ARM.attributes 0 : { *(.ARM.attributes) }
+  
+  .sram1_data (NOLOAD) :
+  {
+  	. = ALIGN(4);
+  	*(.sram1_data)
+  	. = ALIGN(4);
+  } >RAM_D2
 }
 
 
