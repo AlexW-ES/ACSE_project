@@ -3,7 +3,7 @@
 // LVGL version: 9.3
 // Project name: ACSE_UI
 
-#include "../ui.h"
+#include "../../ui.h"
 
 void ui_comp_BandeauUIACSE_create_hook(lv_obj_t * comp)
 {

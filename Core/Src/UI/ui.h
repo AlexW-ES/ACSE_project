@@ -12,20 +12,26 @@ extern "C" {
 
 #include "lvgl/lvgl.h"
 
-#include "../ui_helpers.h"
-#include "components/ui_comp.h"
-#include "components/ui_comp_hook.h"
+#include "ui_helpers.h"
+#include "MainScreen/components/ui_comp.h"
+#include "MainScreen/components/ui_comp_hook.h"
 #include "ui_events.h"
 
 
 ///////////////////// SCREENS ////////////////////
 
-#include "screens/ui_UIScreen1.h"
-#include "screens/ui_UIScreen2.h"
-#include "screens/ui_UIScreen3.h"
-#include "screens/ui_UIScreen5.h"
-#include "screens/ui_UIScreen6.h"
-#include "screens/ui_UIScreen4.h"
+#include "MainScreen/screens/ui_UIScreen1.h"
+#include "MainScreen/screens/ui_UIScreen2.h"
+#include "MainScreen/screens/ui_UIScreen3.h"
+#include "MainScreen/screens/ui_UIScreen5.h"
+#include "MainScreen/screens/ui_UIScreen6.h"
+#include "MainScreen/screens/ui_UIScreen4.h"
+#include "OverlayAIScreen/screens/ui_ScreenAI1.h"
+#include "OverlayAIScreen/screens/ui_ScreenAI2.h"
+#include "OverlayAIScreen/screens/ui_ScreenAI3.h"
+#include "OverlayAIScreen/screens/ui_ScreenAI4.h"
+#include "OverlaySYSScreen/screens/ui_ScreenSYS1.h"
+#include "OverlaySYSScreen/screens/ui_ScreenSYS2.h"
 
 ///////////////////// VARIABLES ////////////////////
 

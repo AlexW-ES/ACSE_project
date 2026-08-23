@@ -6,7 +6,7 @@
 #ifndef _UI_COMP_BANDEAUUIACSE_H
 #define _UI_COMP_BANDEAUUIACSE_H
 
-#include "../ui.h"
+#include "../../ui.h"
 
 #ifdef __cplusplus
 extern "C" {

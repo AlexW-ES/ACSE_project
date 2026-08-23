@@ -30,9 +30,7 @@
 #include "ili9488.h"
 #include "lvgl_port_display.h"
 #include "lvgl_port_touch.h"
-#include "MainScreen/ui.h"
-#include "OverlayAIScreen/ui.h"
-#include "OverlaySYSScreen/ui.h"
+#include "UI/ui.h"
 #include "navigation_manager.h"
 
 /* USER CODE END Includes */
@@ -166,14 +164,6 @@ __weak void ui_task_func(void *argument)
 	lvgl_touchscreen_init();
 
 	ui_init();
-
-	ui_ScreenAI1_screen_init();
-	ui_ScreenAI2_screen_init();
-	ui_ScreenAI3_screen_init();
-	ui_ScreenAI4_screen_init();
-
-	ui_ScreenSYS1_screen_init();
-	ui_ScreenSYS2_screen_init();
 
 	navigation_manager_init();
   /* Infinite loop */

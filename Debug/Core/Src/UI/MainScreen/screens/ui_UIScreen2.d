@@ -1,6 +1,6 @@
 Core/Src/UI/MainScreen/screens/ui_UIScreen2.o: \
  ../Core/Src/UI/MainScreen/screens/ui_UIScreen2.c \
- ../Core/Src/UI/MainScreen/screens/../ui.h ../Middlewares/lvgl/lvgl.h \
+ ../Core/Src/UI/MainScreen/screens/../../ui.h ../Middlewares/lvgl/lvgl.h \
  ../Middlewares/lvgl/lv_version.h ../Middlewares/lvgl/src/lv_init.h \
  ../Middlewares/lvgl/src/lv_conf_internal.h \
  ../Middlewares/lvgl/src/lv_conf_kconfig.h ../Core/Inc/lv_conf.h \
@@ -447,31 +447,25 @@ Core/Src/UI/MainScreen/screens/ui_UIScreen2.o: \
  ../Middlewares/lvgl/src/lv_api_map_v9_3.h \
  ../Middlewares/lvgl/src/lv_api_map_v9_4.h \
  ../Core/Src/UI/MainScreen/screens/../../ui_helpers.h \
- ../Core/Src/UI/MainScreen/screens/../../MainScreen/ui.h \
- ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/ui.h \
- ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/../ui_helpers.h \
- ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/ui_events.h \
+ ../Core/Src/UI/MainScreen/screens/../../ui.h \
+ ../Core/Src/UI/MainScreen/screens/../../MainScreen/components/ui_comp.h \
+ ../Core/Src/UI/MainScreen/screens/../../MainScreen/components/../../ui.h \
+ ../Core/Src/UI/MainScreen/screens/../../MainScreen/components/ui_comp_bandeauuiacse.h \
+ ../Core/Src/UI/MainScreen/screens/../../MainScreen/components/ui_comp_hook.h \
+ ../Core/Src/UI/MainScreen/screens/../../ui_events.h \
+ ../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen1.h \
+ ../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen2.h \
+ ../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen3.h \
+ ../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen5.h \
+ ../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen6.h \
+ ../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen4.h \
  ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/screens/ui_ScreenAI1.h \
  ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/screens/ui_ScreenAI2.h \
  ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/screens/ui_ScreenAI3.h \
  ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/screens/ui_ScreenAI4.h \
- ../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/ui.h \
- ../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/../ui_helpers.h \
- ../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/ui_events.h \
  ../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/screens/ui_ScreenSYS1.h \
- ../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/screens/ui_ScreenSYS2.h \
- ../Core/Src/UI/MainScreen/screens/../components/ui_comp.h \
- ../Core/Src/UI/MainScreen/screens/../components/../ui.h \
- ../Core/Src/UI/MainScreen/screens/../components/ui_comp_bandeauuiacse.h \
- ../Core/Src/UI/MainScreen/screens/../components/ui_comp_hook.h \
- ../Core/Src/UI/MainScreen/screens/../ui_events.h \
- ../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen1.h \
- ../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen2.h \
- ../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen3.h \
- ../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen5.h \
- ../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen6.h \
- ../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen4.h
-../Core/Src/UI/MainScreen/screens/../ui.h:
+ ../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/screens/ui_ScreenSYS2.h
+../Core/Src/UI/MainScreen/screens/../../ui.h:
 ../Middlewares/lvgl/lvgl.h:
 ../Middlewares/lvgl/lv_version.h:
 ../Middlewares/lvgl/src/lv_init.h:
@@ -921,27 +915,21 @@ Core/Src/UI/MainScreen/screens/ui_UIScreen2.o: \
 ../Middlewares/lvgl/src/lv_api_map_v9_3.h:
 ../Middlewares/lvgl/src/lv_api_map_v9_4.h:
 ../Core/Src/UI/MainScreen/screens/../../ui_helpers.h:
-../Core/Src/UI/MainScreen/screens/../../MainScreen/ui.h:
-../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/ui.h:
-../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/../ui_helpers.h:
-../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/ui_events.h:
+../Core/Src/UI/MainScreen/screens/../../ui.h:
+../Core/Src/UI/MainScreen/screens/../../MainScreen/components/ui_comp.h:
+../Core/Src/UI/MainScreen/screens/../../MainScreen/components/../../ui.h:
+../Core/Src/UI/MainScreen/screens/../../MainScreen/components/ui_comp_bandeauuiacse.h:
+../Core/Src/UI/MainScreen/screens/../../MainScreen/components/ui_comp_hook.h:
+../Core/Src/UI/MainScreen/screens/../../ui_events.h:
+../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen1.h:
+../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen2.h:
+../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen3.h:
+../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen5.h:
+../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen6.h:
+../Core/Src/UI/MainScreen/screens/../../MainScreen/screens/ui_UIScreen4.h:
 ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/screens/ui_ScreenAI1.h:
 ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/screens/ui_ScreenAI2.h:
 ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/screens/ui_ScreenAI3.h:
 ../Core/Src/UI/MainScreen/screens/../../OverlayAIScreen/screens/ui_ScreenAI4.h:
-../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/ui.h:
-../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/../ui_helpers.h:
-../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/ui_events.h:
 ../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/screens/ui_ScreenSYS1.h:
 ../Core/Src/UI/MainScreen/screens/../../OverlaySYSScreen/screens/ui_ScreenSYS2.h:
-../Core/Src/UI/MainScreen/screens/../components/ui_comp.h:
-../Core/Src/UI/MainScreen/screens/../components/../ui.h:
-../Core/Src/UI/MainScreen/screens/../components/ui_comp_bandeauuiacse.h:
-../Core/Src/UI/MainScreen/screens/../components/ui_comp_hook.h:
-../Core/Src/UI/MainScreen/screens/../ui_events.h:
-../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen1.h:
-../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen2.h:
-../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen3.h:
-../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen5.h:
-../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen6.h:
-../Core/Src/UI/MainScreen/screens/../screens/ui_UIScreen4.h:

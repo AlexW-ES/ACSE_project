@@ -4,7 +4,7 @@
 // Project name: ACSE_UI
 
 #include "ui.h"
-#include "../ui_helpers.h"
+#include "ui_helpers.h"
 
 ///////////////////// VARIABLES ////////////////////
 
@@ -33,11 +33,17 @@ void ui_init(void)
                                                true, LV_FONT_DEFAULT);
     lv_disp_set_theme(dispp, theme);
     ui_UIScreen1_screen_init();
-    ui_UIScreen2_screen_init();
+    /*ui_UIScreen2_screen_init();
     ui_UIScreen3_screen_init();
     ui_UIScreen5_screen_init();
     ui_UIScreen6_screen_init();
     ui_UIScreen4_screen_init();
+    ui_ScreenAI1_screen_init();
+    ui_ScreenAI2_screen_init();
+    ui_ScreenAI3_screen_init();
+    ui_ScreenAI4_screen_init();
+    ui_ScreenSYS1_screen_init();
+    ui_ScreenSYS2_screen_init();*/
     ui____initial_actions0 = lv_obj_create(NULL);
     lv_disp_load_scr(ui_UIScreen1);
 }
@@ -50,4 +56,10 @@ void ui_destroy(void)
     ui_UIScreen5_screen_destroy();
     ui_UIScreen6_screen_destroy();
     ui_UIScreen4_screen_destroy();
+    ui_ScreenAI1_screen_destroy();
+	ui_ScreenAI2_screen_destroy();
+	ui_ScreenAI3_screen_destroy();
+	ui_ScreenAI4_screen_destroy();
+    ui_ScreenSYS1_screen_destroy();
+    ui_ScreenSYS2_screen_destroy();
 }

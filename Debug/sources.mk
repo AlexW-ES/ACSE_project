@@ -25,13 +25,10 @@ SUBDIRS := \
 Core/Src/UI/MainScreen/components \
 Core/Src/UI/MainScreen/images \
 Core/Src/UI/MainScreen/screens \
-Core/Src/UI/MainScreen \
 Core/Src/UI/OverlayAIScreen/components \
 Core/Src/UI/OverlayAIScreen/screens \
-Core/Src/UI/OverlayAIScreen \
 Core/Src/UI/OverlaySYSScreen/components \
 Core/Src/UI/OverlaySYSScreen/screens \
-Core/Src/UI/OverlaySYSScreen \
 Core/Src/UI \
 Core/Src \
 Core/Startup \

@@ -1,5 +1,5 @@
 Core/Src/UI/ui_helpers.o: ../Core/Src/UI/ui_helpers.c \
- ../Core/Src/UI/ui_helpers.h ../Core/Src/UI/MainScreen/ui.h \
+ ../Core/Src/UI/ui_helpers.h ../Core/Src/UI/ui.h \
  ../Middlewares/lvgl/lvgl.h ../Middlewares/lvgl/lv_version.h \
  ../Middlewares/lvgl/src/lv_init.h \
  ../Middlewares/lvgl/src/lv_conf_internal.h \
@@ -446,32 +446,25 @@ Core/Src/UI/ui_helpers.o: ../Core/Src/UI/ui_helpers.c \
  ../Middlewares/lvgl/src/lv_api_map_v9_2.h \
  ../Middlewares/lvgl/src/lv_api_map_v9_3.h \
  ../Middlewares/lvgl/src/lv_api_map_v9_4.h \
- ../Core/Src/UI/MainScreen/../ui_helpers.h \
  ../Core/Src/UI/MainScreen/components/ui_comp.h \
- ../Core/Src/UI/MainScreen/components/../ui.h \
+ ../Core/Src/UI/MainScreen/components/../../ui.h \
  ../Core/Src/UI/MainScreen/components/ui_comp_bandeauuiacse.h \
  ../Core/Src/UI/MainScreen/components/ui_comp_hook.h \
- ../Core/Src/UI/MainScreen/ui_events.h \
+ ../Core/Src/UI/ui_events.h \
  ../Core/Src/UI/MainScreen/screens/ui_UIScreen1.h \
  ../Core/Src/UI/MainScreen/screens/ui_UIScreen2.h \
  ../Core/Src/UI/MainScreen/screens/ui_UIScreen3.h \
  ../Core/Src/UI/MainScreen/screens/ui_UIScreen5.h \
  ../Core/Src/UI/MainScreen/screens/ui_UIScreen6.h \
  ../Core/Src/UI/MainScreen/screens/ui_UIScreen4.h \
- ../Core/Src/UI/OverlayAIScreen/ui.h \
- ../Core/Src/UI/OverlayAIScreen/../ui_helpers.h \
- ../Core/Src/UI/OverlayAIScreen/ui_events.h \
  ../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI1.h \
  ../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI2.h \
  ../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI3.h \
  ../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI4.h \
- ../Core/Src/UI/OverlaySYSScreen/ui.h \
- ../Core/Src/UI/OverlaySYSScreen/../ui_helpers.h \
- ../Core/Src/UI/OverlaySYSScreen/ui_events.h \
  ../Core/Src/UI/OverlaySYSScreen/screens/ui_ScreenSYS1.h \
  ../Core/Src/UI/OverlaySYSScreen/screens/ui_ScreenSYS2.h
 ../Core/Src/UI/ui_helpers.h:
-../Core/Src/UI/MainScreen/ui.h:
+../Core/Src/UI/ui.h:
 ../Middlewares/lvgl/lvgl.h:
 ../Middlewares/lvgl/lv_version.h:
 ../Middlewares/lvgl/src/lv_init.h:
@@ -920,27 +913,20 @@ Core/Src/UI/ui_helpers.o: ../Core/Src/UI/ui_helpers.c \
 ../Middlewares/lvgl/src/lv_api_map_v9_2.h:
 ../Middlewares/lvgl/src/lv_api_map_v9_3.h:
 ../Middlewares/lvgl/src/lv_api_map_v9_4.h:
-../Core/Src/UI/MainScreen/../ui_helpers.h:
 ../Core/Src/UI/MainScreen/components/ui_comp.h:
-../Core/Src/UI/MainScreen/components/../ui.h:
+../Core/Src/UI/MainScreen/components/../../ui.h:
 ../Core/Src/UI/MainScreen/components/ui_comp_bandeauuiacse.h:
 ../Core/Src/UI/MainScreen/components/ui_comp_hook.h:
-../Core/Src/UI/MainScreen/ui_events.h:
+../Core/Src/UI/ui_events.h:
 ../Core/Src/UI/MainScreen/screens/ui_UIScreen1.h:
 ../Core/Src/UI/MainScreen/screens/ui_UIScreen2.h:
 ../Core/Src/UI/MainScreen/screens/ui_UIScreen3.h:
 ../Core/Src/UI/MainScreen/screens/ui_UIScreen5.h:
 ../Core/Src/UI/MainScreen/screens/ui_UIScreen6.h:
 ../Core/Src/UI/MainScreen/screens/ui_UIScreen4.h:
-../Core/Src/UI/OverlayAIScreen/ui.h:
-../Core/Src/UI/OverlayAIScreen/../ui_helpers.h:
-../Core/Src/UI/OverlayAIScreen/ui_events.h:
 ../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI1.h:
 ../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI2.h:
 ../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI3.h:
 ../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI4.h:
-../Core/Src/UI/OverlaySYSScreen/ui.h:
-../Core/Src/UI/OverlaySYSScreen/../ui_helpers.h:
-../Core/Src/UI/OverlaySYSScreen/ui_events.h:
 ../Core/Src/UI/OverlaySYSScreen/screens/ui_ScreenSYS1.h:
 ../Core/Src/UI/OverlaySYSScreen/screens/ui_ScreenSYS2.h:

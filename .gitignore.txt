@@ -1,0 +1,8 @@
+# Ne pas suivre les fichiers de compilation STM32CubeIDE
+Debug/
+Release/
+
+# Fichiers temporaires ou locaux de l'IDE
+.settings/
+.project
+.cproject

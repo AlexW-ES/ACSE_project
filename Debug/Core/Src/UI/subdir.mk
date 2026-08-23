@@ -5,12 +5,15 @@
 
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
+../Core/Src/UI/ui.c \
 ../Core/Src/UI/ui_helpers.c 
 
 OBJS += \
+./Core/Src/UI/ui.o \
 ./Core/Src/UI/ui_helpers.o 
 
 C_DEPS += \
+./Core/Src/UI/ui.d \
 ./Core/Src/UI/ui_helpers.d 
 
 
@@ -21,7 +24,7 @@ Core/Src/UI/%.o Core/Src/UI/%.su Core/Src/UI/%.cyclo: ../Core/Src/UI/%.c Core/Sr
 clean: clean-Core-2f-Src-2f-UI
 
 clean-Core-2f-Src-2f-UI:
-	-$(RM) ./Core/Src/UI/ui_helpers.cyclo ./Core/Src/UI/ui_helpers.d ./Core/Src/UI/ui_helpers.o ./Core/Src/UI/ui_helpers.su
+	-$(RM) ./Core/Src/UI/ui.cyclo ./Core/Src/UI/ui.d ./Core/Src/UI/ui.o ./Core/Src/UI/ui.su ./Core/Src/UI/ui_helpers.cyclo ./Core/Src/UI/ui_helpers.d ./Core/Src/UI/ui_helpers.o ./Core/Src/UI/ui_helpers.su
 
 .PHONY: clean-Core-2f-Src-2f-UI
 

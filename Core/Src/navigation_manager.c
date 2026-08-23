@@ -6,11 +6,10 @@
  */
 
 
-#include "MainScreen/ui.h"
-#include "OverlayAIScreen/ui.h"
-#include "OverlaySYSScreen/ui.h"
+#include "UI/ui.h"
 
 #include "navigation_manager.h"
+#include "chart_style.h"
 #include "stdio.h"
 
 typedef void (*screen_init_fn_t)(void);
@@ -21,13 +20,23 @@ typedef enum {
 	NAV_CONTEXT_OVERLAY_SYSTEM
 }nav_context_t;
 
-static screen_init_fn_t screen_inits[6] = {
-		ui_UIScreen1_screen_init,
-		ui_UIScreen2_screen_init,
-		ui_UIScreen3_screen_init,
-		ui_UIScreen4_screen_init,
-		ui_UIScreen5_screen_init,
-		ui_UIScreen6_screen_init
+static screen_init_fn_t screen_inits_main[6] = {
+	    ui_UIScreen1_screen_init,
+	    ui_UIScreen2_screen_init,
+	    ui_UIScreen3_screen_init,
+	    ui_UIScreen4_screen_init,
+	    ui_UIScreen5_screen_init,
+	    ui_UIScreen6_screen_init
+};
+static screen_init_fn_t screen_inits_ai[4] = {
+	    ui_ScreenAI1_screen_init,
+	    ui_ScreenAI2_screen_init,
+	    ui_ScreenAI3_screen_init,
+	    ui_ScreenAI4_screen_init
+};
+static screen_init_fn_t screen_inits_sys[2] = {
+	    ui_ScreenSYS1_screen_init,
+	    ui_ScreenSYS2_screen_init
 };
 
 static lv_obj_t **screen_objects[6] = {
@@ -44,10 +53,14 @@ static lv_obj_t **screen_objects_ai[4] = {
 	&ui_ScreenAI3,
 	&ui_ScreenAI4
 };
-static lv_obj_t **screen_objects_sys[4] = {
+static lv_obj_t **screen_objects_sys[2] = {
 	&ui_ScreenSYS1,
 	&ui_ScreenSYS2
 };
+
+static bool screen_created_main[6] 	= {true, false, false, false, false, false};
+static bool screen_created_ai[4] 	= {false, false, false, false};
+static bool screen_created_sys[2]	= {false, false};
 
 static nav_context_t current_context = NAV_CONTEXT_MAIN;
 static uint8_t current_page_index = 0;
@@ -63,11 +76,57 @@ static void enter_overlay_system(void);
 static void exit_overlay_to_main(void);
 static void attach_gesture(lv_obj_t *screen);
 static void detach_gesture(lv_obj_t *screen);
+static void ensure_screen_created_main(uint8_t index);
+static void ensure_screen_created_ai(uint8_t index);
+static void ensure_screen_created_sys(uint8_t index);
+static void disable_scroll_on_ai_screen(uint8_t index);
+
+static void ensure_screen_created_main(uint8_t index)
+{
+	if(screen_created_main[index])
+	{
+		return;
+	}
+
+	screen_inits_main[index]();
+	screen_created_main[index] = true;
+}
+static void ensure_screen_created_ai(uint8_t index)
+{
+	if(screen_created_ai[index])
+	{
+		return;
+	}
+
+	screen_inits_ai[index]();
+	screen_created_ai[index] = true;
+
+	disable_scroll_on_ai_screen(index);
+
+	chart_style_hide_points(index);
+	chart_style_enable_area_fill(index);
+}
+static void ensure_screen_created_sys(uint8_t index)
+{
+	if(screen_created_sys[index])
+	{
+		return;
+	}
+	screen_inits_sys[index]();
+	screen_created_sys[index] = true;
+}
+
+static void disable_scroll_on_ai_screen(uint8_t index)
+{
+	lv_obj_remove_flag(*screen_objects_ai[index], LV_OBJ_FLAG_SCROLLABLE);
+}
 
 void navigation_manager_init(void)
 {
 	current_page_index = 0;
 	current_context = NAV_CONTEXT_MAIN;
+
+	ensure_screen_created_main(current_page_index);
 
 	lv_screen_load(*screen_objects[current_page_index]);
 	attach_gesture(*screen_objects[current_page_index]);
@@ -108,18 +167,23 @@ static void navigation_gesture_cb(lv_event_t *e)
 
 	else if(current_context == NAV_CONTEXT_OVERLAY_AI)
 	{
-		if(dir == LV_DIR_LEFT && current_ai_index < 3)
+		if(dir == LV_DIR_RIGHT && current_ai_index < 3)
 		{
 			detach_gesture(*screen_objects_ai[current_ai_index]);
 			current_ai_index++;
+
+			ensure_screen_created_ai(current_ai_index);
+
 			lv_screen_load_anim(*screen_objects_ai[current_ai_index],
 								LV_SCREEN_LOAD_ANIM_MOVE_LEFT, 200, 0, false);
 			attach_gesture(*screen_objects_ai[current_ai_index]);
 		}
-		else if(dir == LV_DIR_RIGHT && current_ai_index > 0)
+		else if(dir == LV_DIR_LEFT && current_ai_index > 0)
 		{
 			detach_gesture(*screen_objects_ai[current_ai_index]);
 			current_ai_index--;
+
+			ensure_screen_created_ai(current_ai_index);
 			lv_screen_load_anim(*screen_objects_ai[current_ai_index],
 								LV_SCREEN_LOAD_ANIM_MOVE_RIGHT, 200, 0, false);
 			attach_gesture(*screen_objects_ai[current_ai_index]);
@@ -150,6 +214,8 @@ static void navigate_to_page(int8_t requested_index, lv_screen_load_anim_t anim)
 		requested_index = 0;
 	}
 
+	ensure_screen_created_main((uint8_t)requested_index);
+
 	detach_gesture(*screen_objects[current_page_index]);
 	current_page_index = (uint8_t)requested_index;
 
@@ -170,8 +236,11 @@ static void enter_overlay_ai(void)
 	current_ai_index = 0;
 	current_context = NAV_CONTEXT_OVERLAY_AI;
 
+	ensure_screen_created_ai(current_ai_index);
+
 	lv_screen_load_anim(*screen_objects_ai[current_ai_index],
 						LV_SCREEN_LOAD_ANIM_MOVE_TOP, 200, 0, false);
+	//lv_obj_remove_flag(*screen_objects_ai[current_ai_index], LV_OBJ_FLAG_SCROLLABLE);
 	attach_gesture(*screen_objects_ai[current_ai_index]);
 }
 static void enter_overlay_system(void)
@@ -181,6 +250,8 @@ static void enter_overlay_system(void)
 
 	current_sys_index = 0;
 	current_context = NAV_CONTEXT_OVERLAY_SYSTEM;
+
+	ensure_screen_created_sys(current_sys_index);
 
 	lv_screen_load_anim(*screen_objects_sys[current_sys_index],
 						LV_SCREEN_LOAD_ANIM_MOVE_BOTTOM,200, 0, false);

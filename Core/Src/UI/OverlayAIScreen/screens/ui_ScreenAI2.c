@@ -3,7 +3,7 @@
 // LVGL version: 9.3
 // Project name: AILayer
 
-#include "../ui.h"
+#include "../../ui.h"
 
 lv_obj_t * ui_ScreenAI2 = NULL;
 lv_obj_t * ui_SpeedPenteAI = NULL;

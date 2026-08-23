@@ -1,2 +1,0 @@
-../Core/Src/UI/OverlayAIScreen/ui.c:27:6:ui_init	32	static
-../Core/Src/UI/OverlayAIScreen/ui.c:41:6:ui_destroy	8	static
