@@ -513,7 +513,12 @@ Core/Src/freertos.o: ../Core/Src/freertos.c \
  ../Core/Src/UI/OverlayAIScreen/screens/ui_ScreenAI4.h \
  ../Core/Src/UI/OverlaySYSScreen/screens/ui_ScreenSYS1.h \
  ../Core/Src/UI/OverlaySYSScreen/screens/ui_ScreenSYS2.h \
- ../Core/Inc/navigation_manager.h
+ ../Core/Inc/navigation_manager.h ../Core/Inc/i2c_scanner.h \
+ ../Core/Inc/main.h ../Core/Inc/i2c.h ../Core/Inc/bme280.h \
+ ../Core/Inc/sensor_shared_data.h ../Core/Inc/i2c2_bus_mutex.h \
+ ../Core/Inc/bh1750.h ../Core/Inc/backlight.h ../Core/Inc/mpu6050.h \
+ ../Core/Inc/imu_task.h \
+ ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h
 ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:
 ../Core/Inc/FreeRTOSConfig.h:
 ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h:
@@ -1037,3 +1042,14 @@ Core/Src/freertos.o: ../Core/Src/freertos.c \
 ../Core/Src/UI/OverlaySYSScreen/screens/ui_ScreenSYS1.h:
 ../Core/Src/UI/OverlaySYSScreen/screens/ui_ScreenSYS2.h:
 ../Core/Inc/navigation_manager.h:
+../Core/Inc/i2c_scanner.h:
+../Core/Inc/main.h:
+../Core/Inc/i2c.h:
+../Core/Inc/bme280.h:
+../Core/Inc/sensor_shared_data.h:
+../Core/Inc/i2c2_bus_mutex.h:
+../Core/Inc/bh1750.h:
+../Core/Inc/backlight.h:
+../Core/Inc/mpu6050.h:
+../Core/Inc/imu_task.h:
+../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h:

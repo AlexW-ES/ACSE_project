@@ -1,8 +1,40 @@
-# Ne pas suivre les fichiers de compilation STM32CubeIDE
+# ==========================================
+# 1. Artefacts de compilation (GCC / STM32)
+# ==========================================
 Debug/
 Release/
+build/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.bin
+*.hex
+*.map
 
-# Fichiers temporaires ou locaux de l'IDE
+# ==========================================
+# 2. Fichiers de configuration utilisateur IDE
+# ==========================================
+# Préférences personnelles STM32CubeIDE / Eclipse
 .settings/
-.project
-.cproject
+*.launch
+
+# Fichiers de projet temporaires ou sauvegardes
+*.bak
+*.tmp
+
+# ==========================================
+# 3. Éditeurs / Outils annexes
+# ==========================================
+# VS Code (si vous l'utilisez pour relire du code)
+.vscode/
+
+# SquareLine Studio (si utilisé avec LVGL)
+/*.export_config.json
+
+# ==========================================
+# 4. Fichiers système
+# ==========================================
+.DS_Store
+Thumbs.db

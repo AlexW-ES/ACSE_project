@@ -1,0 +1,4 @@
+../Core/Src/backlight.c:26:6:Backlight_Init	1
+../Core/Src/backlight.c:35:6:Backlight_SetPercent	2
+../Core/Src/backlight.c:46:9:Backlight_LuxToPercent	5
+../Core/Src/backlight.c:76:6:Backlight_UpdateFromLux	4

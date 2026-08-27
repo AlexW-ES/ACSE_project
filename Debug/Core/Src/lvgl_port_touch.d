@@ -482,7 +482,8 @@ Core/Src/lvgl_port_touch.o: ../Core/Src/lvgl_port_touch.c \
  ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h \
  ../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.h \
  ../Core/Inc/stm32h7xx_nucleo_conf.h \
- ../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo_errno.h
+ ../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo_errno.h \
+ ../Core/Inc/i2c2_bus_mutex.h ../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h
 ../Core/Inc/lvgl_port_touch.h:
 ../Middlewares/lvgl/lvgl.h:
 ../Middlewares/lvgl/lv_version.h:
@@ -972,3 +973,5 @@ Core/Src/lvgl_port_touch.o: ../Core/Src/lvgl_port_touch.c \
 ../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.h:
 ../Core/Inc/stm32h7xx_nucleo_conf.h:
 ../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo_errno.h:
+../Core/Inc/i2c2_bus_mutex.h:
+../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h:

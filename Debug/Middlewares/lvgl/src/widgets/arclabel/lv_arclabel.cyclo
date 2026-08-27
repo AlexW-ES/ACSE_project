@@ -32,9 +32,9 @@
 ../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:361:20:lv_arclabel_get_text_angle	2
 ../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:376:13:lv_arclabel_constructor	1
 ../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:397:13:lv_arclabel_event	3
-../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:412:13:arclabel_draw_main	26
+../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:412:13:arclabel_draw_main	24
 ../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:552:27:arclabel_calc_arc_text_total_angle	12
-../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:600:27:calc_arc_text_total_angle	20
+../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:600:27:calc_arc_text_total_angle	18
 ../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:673:21:recolor_cmd_get_next	37
 ../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:734:27:deg_to_rad	1
 ../Middlewares/lvgl/src/widgets/arclabel/lv_arclabel.c:743:27:rad_to_deg	1

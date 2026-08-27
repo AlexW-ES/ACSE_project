@@ -9,6 +9,7 @@
 #include "i2c.h"
 #include "stm32h7xx_hal.h"
 #include "stdio.h"
+#include "i2c2_bus_mutex.h"
 
 #define ILI2130_I2C_ADDR	(0x41 << 1)
 
@@ -49,6 +50,15 @@ static void lvgl_touch_read_cb(lv_indev_t *indev, lv_indev_data_t *data)
 	touch_irq_flag = 0;
 	uint8_t raw[6] = {0};
 
+	osStatus_t mutex_status = osMutexAcquire(i2c2_bus_mutex_handle, 100);
+
+	if(mutex_status != osOK)
+	{
+		data->point.x = last_x;
+		data->point.y = last_y;
+		data->state = touch_active ? LV_INDEV_STATE_PRESSED : LV_INDEV_STATE_RELEASED;
+	}
+
 	HAL_StatusTypeDef status = HAL_I2C_Master_Receive(
 			&hi2c2,
 			ILI2130_I2C_ADDR,
@@ -59,6 +69,7 @@ static void lvgl_touch_read_cb(lv_indev_t *indev, lv_indev_data_t *data)
 
 	printf("TOUCH: I2C status=%d raw=[%02X %02X %02X %02X %02X %02X]\r\n",
 	           status, raw[0], raw[1], raw[2], raw[3], raw[4], raw[5]);
+	osMutexRelease(i2c2_bus_mutex_handle);
 
 	if(status != HAL_OK)
 	{

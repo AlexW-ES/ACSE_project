@@ -1,3 +1,4 @@
-../Core/Src/freertos.c:87:6:MX_FREERTOS_Init	8	static
-../Core/Src/freertos.c:132:6:StartDefaultTask	16	static
-../Core/Src/freertos.c:150:13:ui_task_func	16	static
+../Core/Src/freertos.c:118:6:MX_FREERTOS_Init	8	static
+../Core/Src/freertos.c:172:6:StartDefaultTask	16	static
+../Core/Src/freertos.c:190:13:ui_task_func	72	static
+../Core/Src/freertos.c:248:13:sensor_task_func	72	static

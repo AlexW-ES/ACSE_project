@@ -226,7 +226,7 @@ main-build: project_ACSE_V1.1.elf secondary-outputs
 
 # Tool invocations
 project_ACSE_V1.1.elf project_ACSE_V1.1.map: $(OBJS) $(USER_OBJS) C:\ProjetACSE\Code\STM\project_ACSE_V1.1\STM32H753ZITX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "project_ACSE_V1.1.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"C:\ProjetACSE\Code\STM\project_ACSE_V1.1\STM32H753ZITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="project_ACSE_V1.1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+	arm-none-eabi-gcc -o "project_ACSE_V1.1.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"C:\ProjetACSE\Code\STM\project_ACSE_V1.1\STM32H753ZITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="project_ACSE_V1.1.map" -Wl,--gc-sections -static -u _printf_float --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
