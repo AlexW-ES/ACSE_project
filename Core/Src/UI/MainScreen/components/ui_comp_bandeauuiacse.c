@@ -22,7 +22,7 @@ lv_obj_t * ui_BandeauUIACSE_create(lv_obj_t * comp_parent)
     lv_obj_set_width(cui_HeureBandeauUI, LV_SIZE_CONTENT);   /// 1
     lv_obj_set_height(cui_HeureBandeauUI, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(cui_HeureBandeauUI, LV_ALIGN_LEFT_MID);
-    lv_label_set_text(cui_HeureBandeauUI, "14:23");
+    lv_label_set_text(cui_HeureBandeauUI, "--:--");
 
     lv_obj_t * cui_logoBluetoothBandeau;
     cui_logoBluetoothBandeau = lv_image_create(cui_BandeauUIACSE);
@@ -117,7 +117,7 @@ lv_obj_t * ui_BandeauUIACSE_create(lv_obj_t * comp_parent)
     lv_obj_set_x(cui_IndicateurBatterieLVLbandeau, 135);
     lv_obj_set_y(cui_IndicateurBatterieLVLbandeau, 0);
     lv_obj_set_align(cui_IndicateurBatterieLVLbandeau, LV_ALIGN_CENTER);
-    lv_label_set_text(cui_IndicateurBatterieLVLbandeau, "100%");
+    lv_label_set_text(cui_IndicateurBatterieLVLbandeau, "---%");
 
     lv_obj_t ** children = lv_malloc(sizeof(lv_obj_t *) * _UI_COMP_BANDEAUUIACSE_NUM);
     children[UI_COMP_BANDEAUUIACSE_BANDEAUUIACSE] = cui_BandeauUIACSE;

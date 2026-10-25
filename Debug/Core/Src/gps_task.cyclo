@@ -1,0 +1,3 @@
+../Core/Src/gps_task.c:38:13:gps_handle_line	9
+../Core/Src/gps_task.c:104:13:gps_feed_byte	9
+../Core/Src/gps_task.c:143:6:gps_task_func	4

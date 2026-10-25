@@ -1,0 +1,4 @@
+../Core/Src/gps_parser.c:13:12:nmea_split_fields	32	static
+../Core/Src/gps_parser.c:39:6:gps_parser_verify_checksum	32	static
+../Core/Src/gps_parser.c:64:6:gps_parser_parse_gga	296	static
+../Core/Src/gps_parser.c:127:6:gps_parser_parse_rmc	232	static

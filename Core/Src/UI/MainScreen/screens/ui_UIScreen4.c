@@ -62,7 +62,7 @@ void ui_UIScreen4_screen_init(void)
     lv_obj_set_x(ui_Direction, 0);
     lv_obj_set_y(ui_Direction, -50);
     lv_obj_set_align(ui_Direction, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Direction, "100 m");
+    lv_label_set_text(ui_Direction, "--- m");
     lv_obj_set_style_text_font(ui_Direction, &lv_font_montserrat_38, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_CAPui = lv_label_create(ui_UIScreen4);
@@ -87,7 +87,7 @@ void ui_UIScreen4_screen_init(void)
     lv_obj_set_x(ui_FCVisual3, -80);
     lv_obj_set_y(ui_FCVisual3, 50);
     lv_obj_set_align(ui_FCVisual3, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_FCVisual3, "Nord-Ouest\n45°");
+    lv_label_set_text(ui_FCVisual3, "Nord-Ouest\n--°");
     lv_obj_set_style_text_font(ui_FCVisual3, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_HeureVisual = lv_label_create(ui_UIScreen4);
@@ -96,7 +96,7 @@ void ui_UIScreen4_screen_init(void)
     lv_obj_set_x(ui_HeureVisual, 80);
     lv_obj_set_y(ui_HeureVisual, 40);
     lv_obj_set_align(ui_HeureVisual, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_HeureVisual, "14:23:46");
+    lv_label_set_text(ui_HeureVisual, "--:--:--");
     lv_obj_set_style_text_font(ui_HeureVisual, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_SatelliteUI = lv_label_create(ui_UIScreen4);
@@ -105,7 +105,7 @@ void ui_UIScreen4_screen_init(void)
     lv_obj_set_x(ui_SatelliteUI, 0);
     lv_obj_set_y(ui_SatelliteUI, 185);
     lv_obj_set_align(ui_SatelliteUI, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_SatelliteUI, "+/- 3m");
+    lv_label_set_text(ui_SatelliteUI, "+/- --m");
     lv_obj_set_style_text_font(ui_SatelliteUI, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_directionaffichageUI = lv_image_create(ui_UIScreen4);

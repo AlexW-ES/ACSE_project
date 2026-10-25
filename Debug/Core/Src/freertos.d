@@ -518,7 +518,9 @@ Core/Src/freertos.o: ../Core/Src/freertos.c \
  ../Core/Inc/sensor_shared_data.h ../Core/Inc/i2c2_bus_mutex.h \
  ../Core/Inc/bh1750.h ../Core/Inc/backlight.h ../Core/Inc/mpu6050.h \
  ../Core/Inc/imu_task.h \
- ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h
+ ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h \
+ ../Core/Inc/gps_task.h ../Core/Inc/stats_task.h \
+ ../Core/Inc/session_stats.h
 ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:
 ../Core/Inc/FreeRTOSConfig.h:
 ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h:
@@ -1053,3 +1055,6 @@ Core/Src/freertos.o: ../Core/Src/freertos.c \
 ../Core/Inc/mpu6050.h:
 ../Core/Inc/imu_task.h:
 ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h:
+../Core/Inc/gps_task.h:
+../Core/Inc/stats_task.h:
+../Core/Inc/session_stats.h:

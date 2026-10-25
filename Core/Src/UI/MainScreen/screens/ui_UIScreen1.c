@@ -135,7 +135,7 @@ void ui_UIScreen1_screen_init(void)
     lv_obj_set_x(ui_Distancevisual, 80);
     lv_obj_set_y(ui_Distancevisual, 50);
     lv_obj_set_align(ui_Distancevisual, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Distancevisual, "01:25:36");
+    lv_label_set_text(ui_Distancevisual, "--:--:--");
     lv_obj_set_style_text_font(ui_Distancevisual, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_RPMVisual = lv_label_create(ui_UIScreen1);
@@ -153,7 +153,7 @@ void ui_UIScreen1_screen_init(void)
     lv_obj_set_x(ui_DureeVisual, -80);
     lv_obj_set_y(ui_DureeVisual, 185);
     lv_obj_set_align(ui_DureeVisual, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_DureeVisual, "186,3 km");
+    lv_label_set_text(ui_DureeVisual, "--,- km");
     lv_obj_set_style_text_font(ui_DureeVisual, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_BandeauUIACSE = ui_BandeauUIACSE_create(ui_UIScreen1);

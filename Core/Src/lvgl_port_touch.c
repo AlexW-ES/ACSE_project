@@ -67,8 +67,8 @@ static void lvgl_touch_read_cb(lv_indev_t *indev, lv_indev_data_t *data)
 			50
 			);
 
-	printf("TOUCH: I2C status=%d raw=[%02X %02X %02X %02X %02X %02X]\r\n",
-	           status, raw[0], raw[1], raw[2], raw[3], raw[4], raw[5]);
+	/*printf("TOUCH: I2C status=%d raw=[%02X %02X %02X %02X %02X %02X]\r\n",
+	           status, raw[0], raw[1], raw[2], raw[3], raw[4], raw[5]);*/
 	osMutexRelease(i2c2_bus_mutex_handle);
 
 	if(status != HAL_OK)

@@ -46,6 +46,11 @@ bool bme280_check_chip_id(I2C_HandleTypeDef *hi2c)
 
 bool bme280_init(I2C_HandleTypeDef *hi2c, bme280_calib_data_t *calib)
 {
+	uint8_t reset_cmd =0xB6;
+	HAL_I2C_Mem_Write(hi2c, BME280_I2C_ADDR,
+					0xE0, I2C_MEMADD_SIZE_8BIT,
+					&reset_cmd, 1, 100);
+	HAL_Delay(100);
 	uint8_t buf_tp[26] = {0};
 	HAL_StatusTypeDef res = HAL_I2C_Mem_Read(hi2c, BME280_I2C_ADDR,
 											BME280_REG_CALIB_T_P_START,
@@ -111,8 +116,8 @@ bool bme280_init(I2C_HandleTypeDef *hi2c, bme280_calib_data_t *calib)
 			calib->dig_H1, calib->dig_H2, calib->dig_H3, calib->dig_H4, calib->dig_H5, calib->dig_H6);
 
 	uint8_t ctrl_hum_val 	= 0x01;
-	uint8_t ctrl_meas_val 	= 0x27;
-	uint8_t config_val		= 0xA0;
+	uint8_t ctrl_meas_val 	= 0x57;
+	uint8_t config_val		= 0x10;
 
 	res = HAL_I2C_Mem_Write(hi2c, BME280_I2C_ADDR,
 							BME280_REG_CTRL_HUM,
@@ -121,16 +126,6 @@ bool bme280_init(I2C_HandleTypeDef *hi2c, bme280_calib_data_t *calib)
 	if(res != HAL_OK)
 	{
 		printf("ERREUR bme280_init : échec écriture ctrl_hum (code HAL = %d)\r\n", res);
-		return false;
-	}
-
-	res = HAL_I2C_Mem_Write(hi2c, BME280_I2C_ADDR,
-							BME280_REG_CTRL_MEAS,
-							I2C_MEMADD_SIZE_8BIT,
-							&ctrl_meas_val, 1, 100);
-	if(res != HAL_OK)
-	{
-		printf("ERREUR bme280_init : échec écriture ctrl_meas (code HAL = %d)\r\n", res);
 		return false;
 	}
 
@@ -144,7 +139,28 @@ bool bme280_init(I2C_HandleTypeDef *hi2c, bme280_calib_data_t *calib)
 		return false;
 	}
 
+	res = HAL_I2C_Mem_Write(hi2c, BME280_I2C_ADDR,
+							BME280_REG_CTRL_MEAS,
+							I2C_MEMADD_SIZE_8BIT,
+							&ctrl_meas_val, 1, 100);
+	if(res != HAL_OK)
+	{
+		printf("ERREUR bme280_init : échec écriture ctrl_meas (code HAL = %d)\r\n", res);
+		return false;
+	}
+
+
 	printf("Configuration BME280 appliquée (oversampling x1, mode normal).\r\n");
+
+	uint8_t readback = 0;
+	HAL_I2C_Mem_Read(hi2c, BME280_I2C_ADDR, BME280_REG_CTRL_MEAS,
+					I2C_MEMADD_SIZE_8BIT, &readback, 1, 100);
+	if(readback != ctrl_meas_val)
+	{
+		printf("ERREUR bme280_init : ctrl_meas relu = 0x%02X, attendu = 0x%02X\r\n", readback, ctrl_meas_val);
+		return false;
+	}
+
 	return true;
 }
 
@@ -164,6 +180,12 @@ bool bme280_read_data(I2C_HandleTypeDef *hi2c, const bme280_calib_data_t *calib,
 	int32_t adc_P = ((int32_t)raw[0] << 12) | ((int32_t)raw[1] << 4) | (raw[2] >> 4);
 	int32_t adc_T = ((int32_t)raw[3] << 12) | ((int32_t)raw[4] << 4) | (raw[5] >> 4);
 	int32_t adc_H = ((int32_t)raw[6] << 8)	| raw[7];
+
+	if(adc_P == 0x80000 || adc_T == 0x80000)
+	{
+		printf("[bme280] mesure ignorée (valeur de reset 0x80000)\r\n");
+		return false;
+	}
 
 	int32_t var1, var2, t_fine;
 

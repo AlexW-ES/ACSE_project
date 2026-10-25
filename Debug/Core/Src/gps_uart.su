@@ -1,0 +1,5 @@
+../Core/Src/gps_uart.c:20:13:gps_start_rx	8	static
+../Core/Src/gps_uart.c:30:6:gps_uart_init	16	static
+../Core/Src/gps_uart.c:44:6:gps_uart_pop_byte	24	static
+../Core/Src/gps_uart.c:60:6:HAL_UARTEx_RxEventCallback	32	static,ignoring_inline_asm
+../Core/Src/gps_uart.c:80:6:HAL_UART_ErrorCallback	16	static

@@ -119,7 +119,7 @@ void ui_UIScreen2_screen_init(void)
     lv_obj_set_x(ui_Tempvisual, 80);
     lv_obj_set_y(ui_Tempvisual, 50);
     lv_obj_set_align(ui_Tempvisual, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Tempvisual, "25 °C");
+    lv_label_set_text(ui_Tempvisual, "-- °C");
     lv_obj_set_style_text_font(ui_Tempvisual, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_EnergieVisual1 = lv_label_create(ui_UIScreen2);
@@ -128,7 +128,7 @@ void ui_UIScreen2_screen_init(void)
     lv_obj_set_x(ui_EnergieVisual1, 80);
     lv_obj_set_y(ui_EnergieVisual1, 185);
     lv_obj_set_align(ui_EnergieVisual1, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_EnergieVisual1, "183 kcal");
+    lv_label_set_text(ui_EnergieVisual1, "--- kcal");
     lv_obj_set_style_text_font(ui_EnergieVisual1, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_TSSlabel = lv_label_create(ui_UIScreen2);

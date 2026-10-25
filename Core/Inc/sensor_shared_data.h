@@ -26,9 +26,24 @@ typedef struct{
 	float gyro_y_dps;
 	float gyro_z_dps;
 
+	double gps_latitude_deg;
+	double gps_longitude_deg;
+
+	float gps_altitude_m;
+	float gps_speed_kmh;
+	float gps_hdop;
+
+	uint8_t gps_satellites;
+	uint8_t gps_hour;
+	uint8_t gps_minute;
+	uint8_t gps_second;
+
+	uint32_t gps_last_update_ms;
+
 	bool valid;
 	bool light_valid;
 	bool imu_valid;
+	bool gps_fix_valid;
 }sensor_shared_data_t;
 
 

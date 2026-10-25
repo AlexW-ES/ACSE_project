@@ -110,7 +110,7 @@ void ui_UIScreen6_screen_init(void)
     lv_obj_set_x(ui_GPSstatusVisual, -80);
     lv_obj_set_y(ui_GPSstatusVisual, 50);
     lv_obj_set_align(ui_GPSstatusVisual, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_GPSstatusVisual, "Fix 3D\n12 Sats");
+    lv_label_set_text(ui_GPSstatusVisual, "Fix 3D\n-- Sats");
     lv_obj_set_style_text_font(ui_GPSstatusVisual, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MemoireVisual = lv_label_create(ui_UIScreen6);
@@ -119,7 +119,7 @@ void ui_UIScreen6_screen_init(void)
     lv_obj_set_x(ui_MemoireVisual, 80);
     lv_obj_set_y(ui_MemoireVisual, 50);
     lv_obj_set_align(ui_MemoireVisual, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_MemoireVisual, "892KB / 1MB");
+    lv_label_set_text(ui_MemoireVisual, "---KB / 1MB");
     lv_obj_set_style_text_font(ui_MemoireVisual, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_TempMCUvisual = lv_label_create(ui_UIScreen6);
@@ -128,7 +128,7 @@ void ui_UIScreen6_screen_init(void)
     lv_obj_set_x(ui_TempMCUvisual, 80);
     lv_obj_set_y(ui_TempMCUvisual, 185);
     lv_obj_set_align(ui_TempMCUvisual, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_TempMCUvisual, "42°C");
+    lv_label_set_text(ui_TempMCUvisual, "--°C");
     lv_obj_set_style_text_font(ui_TempMCUvisual, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_BatterieVisual = lv_label_create(ui_UIScreen6);
@@ -137,7 +137,7 @@ void ui_UIScreen6_screen_init(void)
     lv_obj_set_x(ui_BatterieVisual, -80);
     lv_obj_set_y(ui_BatterieVisual, 200);
     lv_obj_set_align(ui_BatterieVisual, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_BatterieVisual, "14h00");
+    lv_label_set_text(ui_BatterieVisual, "--h--");
     lv_obj_set_style_text_font(ui_BatterieVisual, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_BatterieAffichage = lv_bar_create(ui_UIScreen6);

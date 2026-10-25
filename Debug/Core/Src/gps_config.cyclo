@@ -1,0 +1,8 @@
+../Core/Src/gps_config.c:20:13:ubx_checksum	2
+../Core/Src/gps_config.c:31:13:ubx_send	1
+../Core/Src/gps_config.c:49:13:ubx_set_nmea_rate	1
+../Core/Src/gps_config.c:56:13:ubx_set_rate_hz	1
+../Core/Src/gps_config.c:69:13:ubx_set_port_baud	1
+../Core/Src/gps_config.c:85:13:stm32_uart_set_baud	2
+../Core/Src/gps_config.c:94:13:gps_apply_nmea_and_rate	1
+../Core/Src/gps_config.c:106:6:gps_config_init	1

@@ -57,7 +57,7 @@
 COM_InitTypeDef BspCOMInit;
 
 /* USER CODE BEGIN PV */
-
+uint32_t g_boot_rsr = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -109,7 +109,10 @@ int main(void)
   MX_USART2_UART_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-
+  g_boot_rsr = RCC->RSR;
+  printf("\r\n [reset] RSR = 0x%081lX\r\n", (unsigned long)g_boot_rsr);
+  __HAL_RCC_CLEAR_RESET_FLAGS();
+  HAL_Delay(1500);
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -237,7 +240,15 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     HAL_IncTick();
   }
   /* USER CODE BEGIN Callback 1 */
-
+	static uint32_t hb_ms = 0U;
+	if(htim->Instance == TIM6)
+	{
+		if(++hb_ms >= 500U)
+		{
+			hb_ms =  0U;
+			BSP_LED_Toggle(LED_GREEN);
+		}
+	}
   /* USER CODE END Callback 1 */
 }
 

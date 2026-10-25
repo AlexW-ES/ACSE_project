@@ -41,6 +41,13 @@
 #include "backlight.h"
 #include "mpu6050.h"
 #include "imu_task.h"
+#include "gps_task.h"
+#include "stats_task.h"
+#include "session_stats.h"
+
+#include <stdarg.h>
+#include <string.h>
+#include <stdio.h>
 
 /* USER CODE END Includes */
 
@@ -51,7 +58,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+#define UI_GPS_TIMEOUT_MS	2000U
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -63,12 +70,15 @@
 /* USER CODE BEGIN Variables */
 static bme280_calib_data_t bme280_calib;
 sensor_shared_data_t sensor_data = { .valid = false, .light_valid = false};
+session_stats_t session_stats;
+volatile uint32_t g_ui_alive = 0;
+extern uint32_t g_boot_rsr;
 /* USER CODE END Variables */
 /* Definitions for defaultTask */
 osThreadId_t defaultTaskHandle;
 const osThreadAttr_t defaultTask_attributes = {
   .name = "defaultTask",
-  .stack_size = 128 * 4,
+  .stack_size = 512 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
 /* Definitions for ui_task */
@@ -92,21 +102,51 @@ const osThreadAttr_t imu_task_attributes = {
   .stack_size = 512 * 4,
   .priority = (osPriority_t) osPriorityAboveNormal,
 };
+/* Definitions for gps_task */
+osThreadId_t gps_taskHandle;
+const osThreadAttr_t gps_task_attributes = {
+  .name = "gps_task",
+  .stack_size = 1024 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
+/* Definitions for stats_task */
+osThreadId_t stats_taskHandle;
+const osThreadAttr_t stats_task_attributes = {
+  .name = "stats_task",
+  .stack_size = 512 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
 /* Definitions for sensor_data_mutex */
 osMutexId_t sensor_data_mutexHandle;
 const osMutexAttr_t sensor_data_mutex_attributes = {
   .name = "sensor_data_mutex"
 };
+/* Definitions for gps_buffer_mutex */
+osMutexId_t gps_buffer_mutexHandle;
+const osMutexAttr_t gps_buffer_mutex_attributes = {
+  .name = "gps_buffer_mutex"
+};
+/* Definitions for session_stats_mutex */
+osMutexId_t session_stats_mutexHandle;
+const osMutexAttr_t session_stats_mutex_attributes = {
+  .name = "session_stats_mutex"
+};
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
-
+static void ui_set_text_if_changed(lv_obj_t *label, const char *fmt, ...);
+static void ui_apply_gps_squares(lv_obj_t *bandeau, uint8_t quality_level);
+static void ui_sync_bandeau(lv_obj_t *bandeau, uint8_t quality_level, bool clock_valid, unsigned hh, unsigned mm);
+static void lvgl_log_to_uart(lv_log_level_t level, const char *buf);
+static void ui_print_lvgl_mem(const char *tag);
 /* USER CODE END FunctionPrototypes */
 
 void StartDefaultTask(void *argument);
 void ui_task_func(void *argument);
 void sensor_task_func(void *argument);
 extern void imu_task_func(void *argument);
+extern void gps_task_func(void *argument);
+extern void stats_task_func(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -123,8 +163,15 @@ void MX_FREERTOS_Init(void) {
   /* creation of sensor_data_mutex */
   sensor_data_mutexHandle = osMutexNew(&sensor_data_mutex_attributes);
 
+  /* creation of gps_buffer_mutex */
+  gps_buffer_mutexHandle = osMutexNew(&gps_buffer_mutex_attributes);
+
+  /* creation of session_stats_mutex */
+  session_stats_mutexHandle = osMutexNew(&session_stats_mutex_attributes);
+
   /* USER CODE BEGIN RTOS_MUTEX */
   /* add mutexes, ... */
+  i2c2_bus_mutex_init();
   /* USER CODE END RTOS_MUTEX */
 
   /* USER CODE BEGIN RTOS_SEMAPHORES */
@@ -152,6 +199,12 @@ void MX_FREERTOS_Init(void) {
   /* creation of imu_task */
   imu_taskHandle = osThreadNew(imu_task_func, NULL, &imu_task_attributes);
 
+  /* creation of gps_task */
+  gps_taskHandle = osThreadNew(gps_task_func, NULL, &gps_task_attributes);
+
+  /* creation of stats_task */
+  stats_taskHandle = osThreadNew(stats_task_func, NULL, &stats_task_attributes);
+
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
@@ -172,9 +225,28 @@ void MX_FREERTOS_Init(void) {
 void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN StartDefaultTask */
+	uint32_t last_alive = 0;
   /* Infinite loop */
   for(;;)
   {
+	osDelay(2000);
+	BSP_LED_Toggle(LED_YELLOW);
+
+	uint32_t alive = g_ui_alive;
+	printf("[mon] t = %lus ui = %lu%s | pile libre (o) ui = %lu sensor = %lu imu = %lu gps = %lu stats = %lu "
+			"| tas libre = %lu (min %lu) | g_boot_rsr = 0x%081lX\r\n",
+			(unsigned long)(osKernelGetTickCount() / 1000U),
+			(unsigned long)alive,
+			(alive == last_alive) ? "!!! FIGE !!!" : "",
+			(unsigned long)uxTaskGetStackHighWaterMark((TaskHandle_t)ui_taskHandle) * 4UL,
+			(unsigned long)uxTaskGetStackHighWaterMark((TaskHandle_t)sensor_taskHandle) * 4UL,
+			(unsigned long)uxTaskGetStackHighWaterMark((TaskHandle_t)imu_taskHandle) * 4UL,
+			(unsigned long)uxTaskGetStackHighWaterMark((TaskHandle_t)gps_taskHandle) * 4UL,
+			(unsigned long)uxTaskGetStackHighWaterMark((TaskHandle_t)stats_taskHandle) * 4UL,
+			(unsigned long)xPortGetFreeHeapSize(),
+			(unsigned long)xPortGetMinimumEverFreeHeapSize(),
+			(unsigned long)g_boot_rsr);
+	last_alive = alive;
     osDelay(1);
   }
   /* USER CODE END StartDefaultTask */
@@ -194,17 +266,12 @@ __weak void ui_task_func(void *argument)
 
 	printf("project ACSE - UART Debug\r\n");
 
-	i2c2_bus_mutex_init();
-	osMutexAcquire(i2c2_bus_mutex_handle, osWaitForever);
-	i2c_scan(&hi2c2);
-	osMutexRelease(i2c2_bus_mutex_handle);
-
-
 	ILI9488_Init();
 
 	Backlight_Init();
 
 	lv_init();
+	lv_log_register_print_cb(lvgl_log_to_uart);
 
 	lv_tick_set_cb(HAL_GetTick);
 
@@ -214,23 +281,118 @@ __weak void ui_task_func(void *argument)
 	ui_init();
 
 	navigation_manager_init();
+	ui_print_lvgl_mem("init");
+	uint32_t last_mem_print_ms = osKernelGetTickCount();
+
+	uint32_t	last_bandeau_sync_ms	= 0;
+	bool		clock_valid				= false;
+	uint32_t	clock_base_s			= 0;
+	uint32_t	clock_base_tick_ms		= 0;
+	uint32_t	last_gps_time_s			= 0xFFFFFFFFU;
 
   /* Infinite loop */
   for(;;)
   {
+	  g_ui_alive++;
+	  if((g_ui_alive & 0xFFU) == 0U)
+	  {
+		  BSP_LED_Toggle(LED_RED);
+	  }
+
 	  osMutexAcquire(sensor_data_mutexHandle, osWaitForever);
 	  sensor_shared_data_t local_copy = sensor_data;
 	  osMutexRelease(sensor_data_mutexHandle);
 
+	  osMutexAcquire(session_stats_mutexHandle, osWaitForever);
+	  session_stats_t stats_copy = session_stats;
+	  osMutexRelease(session_stats_mutexHandle);
+
+	  uint32_t now_ms = osKernelGetTickCount();
+	  bool gps_ok = local_copy.gps_fix_valid &&
+				  	  ((now_ms - local_copy.gps_last_update_ms) < UI_GPS_TIMEOUT_MS);
+	  uint32_t gps_time_s  = (uint32_t)local_copy.gps_hour * 3600U + (uint32_t)local_copy.gps_minute * 60U
+			  	  	  	  	  + (uint32_t)local_copy.gps_second;
+	  if(gps_ok && (gps_time_s != last_gps_time_s))
+	  {
+		  last_gps_time_s		= gps_time_s;
+		  clock_base_s			= gps_time_s;
+		  clock_base_tick_ms	= now_ms;
+		  clock_valid			= true;
+	  }
+	  uint32_t clock_s = 0;
+	  if(clock_valid)
+	  {
+		  clock_s = (clock_base_s + (now_ms - clock_base_tick_ms) / 1000U) % 86400U;
+	  }
+	  unsigned hh = clock_s / 3600U;
+	  unsigned mm = (clock_s % 3600U) / 60U;
+	  unsigned ss = clock_s % 60U;
+
 	  if(local_copy.valid)
 	  {
-		  if(ui_Tempvisual != NULL)
-			  lv_label_set_text_fmt(ui_Tempvisual, "%.1f°C", local_copy.temperature_c);
-
-		  if(ui_AltitudeVisual != NULL)
-			  lv_label_set_text_fmt(ui_AltitudeVisual, "%.0f m", local_copy.altitude_m);
+		  ui_set_text_if_changed(ui_Tempvisual, "%.1f°C", local_copy.temperature_c);
 	  }
 
+	  if(gps_ok)
+	  {
+		  ui_set_text_if_changed(ui_VitesseUI, "%.1f km/h", stats_copy.speed_smoothed_kmh);
+		  ui_set_text_if_changed(ui_VitesseUI2, "%.1f km/h", stats_copy.speed_smoothed_kmh);
+	  }
+	  else
+	  {
+		  ui_set_text_if_changed(ui_VitesseUI, "--,-- km/h");
+		  ui_set_text_if_changed(ui_VitesseUI2, "--,-- km/h");
+	  }
+
+	  ui_set_text_if_changed(ui_moyUI,			"Moy. : %.1f km/h", stats_copy.speed_avg_kmh);
+	  ui_set_text_if_changed(ui_VitesseMoyUI, 	"Moy. : %.1f km/h", stats_copy.speed_avg_kmh);
+	  ui_set_text_if_changed(ui_VmaxVisual, 	"%.1f km/h", 		stats_copy.speed_max_kmh);
+	  ui_set_text_if_changed(ui_AltitudeVisual, "%.0f m", 			stats_copy.altitude_fused_m);
+	  ui_set_text_if_changed(ui_VAMvisual, 		"%.0f m/h", 		stats_copy.vam_m_per_h);
+
+	  if(stats_copy.slope_calibrated)
+		  ui_set_text_if_changed(ui_PenteVisual, "%.1f%%", stats_copy.slope_percent);
+	  else
+		  ui_set_text_if_changed(ui_PenteVisual, "--,-%%");
+
+
+	  if(clock_valid)
+	  {
+		  ui_set_text_if_changed(ui_HeureVisual, "%02u:%02u:%02u", hh, mm, ss);
+	  }
+	  else
+	  {
+		  ui_set_text_if_changed(ui_HeureVisual, "--:--:--");
+	  }
+
+	  if(gps_ok)
+	  {
+		  ui_set_text_if_changed(ui_SatelliteUI, "+/- %.0fm", stats_copy.gps_accuracy_m);
+	  	  ui_set_text_if_changed(ui_GPSstatusVisual, "Fix 3D\n%d Sats", local_copy.gps_satellites);
+	  }
+	  else
+	  {
+		  ui_set_text_if_changed(ui_SatelliteUI, "+/- --m");
+		  ui_set_text_if_changed(ui_GPSstatusVisual, "Pas de Fix\n%d Sats", local_copy.gps_satellites);
+	  }
+
+
+	  if((now_ms - last_bandeau_sync_ms) >= 100U)
+	  {
+		last_bandeau_sync_ms = now_ms;
+		lv_obj_t *bandeaux[6] = {ui_BandeauUIACSE, ui_BandeauUIACSE2, ui_BandeauUIACSE3,
+									ui_BandeauUIACSE4, ui_BandeauUIACSE5, ui_BandeauUIACSE6};
+		for(uint8_t i = 0; i < 6U; i++)
+		{
+			ui_sync_bandeau(bandeaux[i], stats_copy.gps_quality_level, clock_valid, hh, mm);
+		}
+	  }
+
+	  if((now_ms - last_mem_print_ms) >= 5000U)
+	  {
+		  last_mem_print_ms = now_ms;
+		  ui_print_lvgl_mem("init");
+	  }
 
 	lv_timer_handler();
     osDelay(2);
@@ -259,7 +421,7 @@ __weak void sensor_task_func(void *argument)
 	if(!bme280_ok)
 		printf("[sensor_task] ERREUR : BME280 init échouée, tâche en veille.\r\n");
 
-	const uint32_t BME280_READ_PERIOD_MS = 2000;
+	const uint32_t BME280_READ_PERIOD_MS = 1000;
 
 	osMutexAcquire(i2c2_bus_mutex_handle, osWaitForever);
 	HAL_StatusTypeDef bh1750_init_status = BH1750_Init(&hi2c2);
@@ -307,9 +469,9 @@ __weak void sensor_task_func(void *argument)
 	  {
 		  uint16_t raw_light = 0;
 
-		  osMutexAcquire(sensor_data_mutexHandle, osWaitForever);
+		  osMutexAcquire(i2c2_bus_mutex_handle, osWaitForever);
 		  HAL_StatusTypeDef light_status = BH1750_ReadRaw(&hi2c2, &raw_light);
-		  osMutexRelease(sensor_data_mutexHandle);
+		  osMutexRelease(i2c2_bus_mutex_handle);
 
 		  if(light_status == HAL_OK)
 		  {
@@ -340,6 +502,91 @@ __weak void sensor_task_func(void *argument)
 
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
+static void ui_set_text_if_changed(lv_obj_t *label, const char *fmt, ...)
+{
+	if(label == NULL)
+	{
+		return;
+	}
+	char buf[64];
+	va_list args;
+	va_start(args, fmt);
+	vsnprintf(buf, sizeof(buf), fmt, args);
+	va_end(args);
+	if(strcmp(lv_label_get_text(label), buf) != 0)
+	{
+		lv_label_set_text(label, buf);
+	}
+}
 
+static void ui_apply_gps_squares(lv_obj_t *bandeau, uint8_t quality_level)
+{
+	if(bandeau == NULL)
+	{
+		return;
+	}
+
+	lv_obj_t *square[3];
+	square[0] = ui_comp_get_child(bandeau, UI_COMP_BANDEAUUIACSE_GPSBANDEAUSTATE1);
+	square[1] = ui_comp_get_child(bandeau, UI_COMP_BANDEAUUIACSE_GPSBANDEAUSTATE2);
+	square[2] = ui_comp_get_child(bandeau, UI_COMP_BANDEAUUIACSE_GPSBANDEAUSTATE3);
+
+	const lv_color_t color_shut = lv_color_hex(0x404040);
+	const lv_color_t color_wake = lv_color_hex(0x36C64C);
+
+	for(uint8_t i = 0; i < 3U; i++)
+	{
+		if(square[i] == NULL)
+		{
+			continue;
+		}
+		lv_color_t	wanted  = (quality_level >= (uint8_t)(i + 1U)) ? color_wake : color_shut;
+		lv_color_t	current = lv_obj_get_style_bg_color(square[i], LV_PART_MAIN);
+		lv_opa_t	opa		= lv_obj_get_style_bg_opa(square[i], LV_PART_MAIN);
+		if(!lv_color_eq(current, wanted) || (opa != LV_OPA_COVER))
+		{
+			lv_obj_set_style_bg_color(square[i], wanted, LV_PART_MAIN | LV_STATE_DEFAULT);
+			lv_obj_set_style_bg_opa(square[i], LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+		}
+	}
+}
+
+static void ui_sync_bandeau(lv_obj_t *bandeau, uint8_t quality_level, bool clock_valid, unsigned hh, unsigned mm)
+{
+	if(bandeau == NULL)
+	{
+		return;
+	}
+	lv_obj_t *lbl = ui_comp_get_child(bandeau, UI_COMP_BANDEAUUIACSE_HEUREBANDEAUUI);
+	if(clock_valid)
+	{
+		ui_set_text_if_changed(lbl, "%02u:%02u", hh, mm);
+	}
+	else
+	{
+		ui_set_text_if_changed(lbl, "--:--");
+	}
+	ui_apply_gps_squares(bandeau, quality_level);
+}
+
+static void lvgl_log_to_uart(lv_log_level_t level, const char *buf)
+{
+	(void)level;
+	printf("[LVGL] %s", buf);
+}
+
+static void ui_print_lvgl_mem(const char *tag)
+{
+	lv_mem_monitor_t m;
+	lv_mem_monitor(&m);
+	printf("[lvmem %s] total = %lu | libre = %lu | plus_gros_bloc = %lu | pic = %lu | utilise = %u%% | frag = %u%%\r\n",
+			tag,
+			(unsigned long)m.total_size,
+			(unsigned long)m.free_size,
+			(unsigned long)m.free_biggest_size,
+			(unsigned long)m.max_used,
+			(unsigned)m.used_pct,
+			(unsigned)m.frag_pct);
+}
 /* USER CODE END Application */
 
