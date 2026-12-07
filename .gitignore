@@ -38,5 +38,5 @@ build/
 # ==========================================
 .DS_Store
 Thumbs.db
-ACSE_CONN_BRIDGE_ESP32_V1.0/.extras/
-ACSE_CONN_BRIDGE_ESP32_V1.0/._stm32_simulator/
+ACSE_CONN_BRIDGE_ESP32_V1.0/extras/
+ACSE_CONN_BRIDGE_ESP32_V1.0/_stm32_simulator/
