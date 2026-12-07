@@ -1,3 +1,0 @@
-../Core/Src/UI/MainScreen/components/ui_comp.c:17:12:ui_comp_get_child	24	static
-../Core/Src/UI/MainScreen/components/ui_comp.c:26:6:get_component_child_event_cb	24	static
-../Core/Src/UI/MainScreen/components/ui_comp.c:33:6:del_component_child_event_cb	24	static

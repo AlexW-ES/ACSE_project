@@ -73,10 +73,9 @@ static void lvgl_touch_read_cb(lv_indev_t *indev, lv_indev_data_t *data)
 
 	if(status != HAL_OK)
 	{
-		touch_active = false;
 		data->point.x = last_x;
 		data->point.y = last_y;
-		data->state = LV_INDEV_STATE_RELEASED;
+		data->state = touch_active ? LV_INDEV_STATE_PRESSED : LV_INDEV_STATE_RELEASED;
 		return;
 	}
 
@@ -94,6 +93,10 @@ static void lvgl_touch_read_cb(lv_indev_t *indev, lv_indev_data_t *data)
 		if (last_x > 319) last_x = 319;
 		if (last_y < 0) last_y = 0;
 		if (last_y > 479) last_y = 479;
+
+#if TOUCH_MIRROR_X
+		last_x = 319 - last_x;
+#endif
 
 		printf("TOUCH: X=%d Y=%d\r\n", last_x, last_y);
 	}

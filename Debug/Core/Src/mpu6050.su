@@ -1,4 +1,0 @@
-../Core/Src/mpu6050.c:18:26:MPU6050_WriteReg	32	static
-../Core/Src/mpu6050.c:25:19:MPU6050_Init	32	static
-../Core/Src/mpu6050.c:82:19:MPU6050_ReadRaw	48	static
-../Core/Src/mpu6050.c:115:6:MPU6050_ConvertRawData	16	static

@@ -10,4 +10,7 @@
 
 void navigation_manager_init(void);
 
+void navigation_manager_goto_sys2(void);
+void navigation_manager_goto_sys1(void);
+
 #endif /* SRC_UI_NAVIGATION_MANAGER_H_ */

@@ -1,5 +1,0 @@
-../Core/Src/gps_uart.c:20:13:gps_start_rx	1
-../Core/Src/gps_uart.c:30:6:gps_uart_init	3
-../Core/Src/gps_uart.c:44:6:gps_uart_pop_byte	3
-../Core/Src/gps_uart.c:60:6:HAL_UARTEx_RxEventCallback	7
-../Core/Src/gps_uart.c:80:6:HAL_UART_ErrorCallback	2

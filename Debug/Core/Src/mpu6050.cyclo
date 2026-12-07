@@ -1,4 +1,0 @@
-../Core/Src/mpu6050.c:18:26:MPU6050_WriteReg	1
-../Core/Src/mpu6050.c:25:19:MPU6050_Init	7
-../Core/Src/mpu6050.c:82:19:MPU6050_ReadRaw	3
-../Core/Src/mpu6050.c:115:6:MPU6050_ConvertRawData	3

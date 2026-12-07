@@ -44,6 +44,8 @@
 #include "gps_task.h"
 #include "stats_task.h"
 #include "session_stats.h"
+#include "comm_uart.h"
+#include "sys_connect_ui.h"
 
 #include <stdarg.h>
 #include <string.h>
@@ -116,6 +118,13 @@ const osThreadAttr_t stats_task_attributes = {
   .stack_size = 512 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
+/* Definitions for comm_task */
+osThreadId_t comm_taskHandle;
+const osThreadAttr_t comm_task_attributes = {
+  .name = "comm_task",
+  .stack_size = 1024 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
 /* Definitions for sensor_data_mutex */
 osMutexId_t sensor_data_mutexHandle;
 const osMutexAttr_t sensor_data_mutex_attributes = {
@@ -147,6 +156,7 @@ void sensor_task_func(void *argument);
 extern void imu_task_func(void *argument);
 extern void gps_task_func(void *argument);
 extern void stats_task_func(void *argument);
+extern void comm_task_func(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -204,6 +214,9 @@ void MX_FREERTOS_Init(void) {
 
   /* creation of stats_task */
   stats_taskHandle = osThreadNew(stats_task_func, NULL, &stats_task_attributes);
+
+  /* creation of comm_task */
+  comm_taskHandle = osThreadNew(comm_task_func, NULL, &comm_task_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -306,6 +319,45 @@ __weak void ui_task_func(void *argument)
 	  osMutexAcquire(session_stats_mutexHandle, osWaitForever);
 	  session_stats_t stats_copy = session_stats;
 	  osMutexRelease(session_stats_mutexHandle);
+
+
+	  comm_ble_data_t ble_copy;
+	  (void)comm_get_ble_data(&ble_copy);
+	  sys_connect_ui_update(&ble_copy);
+	  if(ble_copy.valid && (ble_copy.hr_quality == 2U) && (ble_copy.hr_bpm > 0U))
+	  {
+		  ui_set_text_if_changed(ui_FCVisual, "%ubpm", (unsigned)ble_copy.hr_bpm);
+	  }
+	  else
+	  {
+		  ui_set_text_if_changed(ui_FCVisual, "--- bpm");
+	  }
+	  if(ble_copy.valid && (ble_copy.cadence_quality == 2U))
+	  {
+		  ui_set_text_if_changed(ui_RPMVisual, "%u rpm", (unsigned)ble_copy.cadence_rpm);
+	  }
+	  else
+	  {
+		  ui_set_text_if_changed(ui_RPMVisual, "--- rpm");
+	  }
+
+	  if(ble_copy.hr_avg_valid)
+	  {
+		  ui_set_text_if_changed(ui_FCMoyVisual, "%u bpm", (unsigned)ble_copy.hr_avg_bpm);
+	  }
+	  else
+	  {
+		  ui_set_text_if_changed(ui_FCMoyVisual, "---bpm");
+	  }
+	  if(ble_copy.cadence_avg_valid)
+	  {
+		  ui_set_text_if_changed(ui_RPMVisual4, "%u rpm", (unsigned)ble_copy.cadence_avg_rpm);
+	  }
+	  else
+	  {
+		  ui_set_text_if_changed(ui_RPMVisual4, "--- rpm");
+	  }
+
 
 	  uint32_t now_ms = osKernelGetTickCount();
 	  bool gps_ok = local_copy.gps_fix_valid &&

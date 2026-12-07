@@ -57,7 +57,7 @@ bool gps_uart_pop_byte(uint8_t *out)
 	return true;
 }
 
-void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t size)
+void gps_uart_rx_event(UART_HandleTypeDef *huart, uint16_t size)
 {
 	if(huart->Instance != USART1)
 	{
@@ -77,7 +77,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t size)
 	}
 }
 
-void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
+void gps_uart_error(UART_HandleTypeDef *huart)
 {
 	if(huart->Instance != USART1)
 	{

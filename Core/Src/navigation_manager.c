@@ -9,6 +9,8 @@
 #include "UI/ui.h"
 
 #include "navigation_manager.h"
+#include "lvgl_port_touch.h"
+#include "sys_connect_ui.h"
 #include "chart_style.h"
 #include "stdio.h"
 
@@ -114,6 +116,7 @@ static void ensure_screen_created_sys(uint8_t index)
 	}
 	screen_inits_sys[index]();
 	screen_created_sys[index] = true;
+	sys_connect_ui_on_created(index);
 }
 
 static void disable_scroll_on_ai_screen(uint8_t index)
@@ -141,9 +144,19 @@ static void detach_gesture(lv_obj_t *screen)
 	lv_obj_remove_event_cb(screen, navigation_gesture_cb);
 }
 
+static lv_dir_t nav_normalize_dir(lv_dir_t d)
+{
+#if TOUCH_MIRROR_X
+	if(d == LV_DIR_LEFT)
+		return LV_DIR_RIGHT;
+	if(d == LV_DIR_RIGHT)
+		return LV_DIR_LEFT;
+#endif
+}
+
 static void navigation_gesture_cb(lv_event_t *e)
 {
-	lv_dir_t dir = lv_indev_get_gesture_dir(lv_indev_active());
+	lv_dir_t dir = nav_normalize_dir(lv_indev_get_gesture_dir(lv_indev_active()));
 
 	if(current_context == NAV_CONTEXT_MAIN)
 	{
@@ -200,6 +213,10 @@ static void navigation_gesture_cb(lv_event_t *e)
 		{
 			exit_overlay_to_main();
 		}
+		else if(dir == LV_DIR_RIGHT && current_sys_index == 1)
+		{
+			navigation_manager_goto_sys1();
+		}
 	}
 }
 
@@ -220,7 +237,7 @@ static void navigate_to_page(int8_t requested_index, lv_screen_load_anim_t anim)
 	current_page_index = (uint8_t)requested_index;
 
 	lv_screen_load_anim(*screen_objects[current_page_index],
-						LV_SCREEN_LOAD_ANIM_MOVE_LEFT,
+						anim,
 						200,
 						0,
 						false);
@@ -277,4 +294,30 @@ static void exit_overlay_to_main(void)
 
 	lv_screen_load_anim(*screen_objects[current_page_index], anim, 200, 0, false);
 	attach_gesture(*screen_objects[current_page_index]);
+}
+
+void navigation_manager_goto_sys2(void)
+{
+	if(current_context != NAV_CONTEXT_OVERLAY_SYSTEM || current_sys_index != 0)
+	{
+		return;
+	}
+	detach_gesture(*screen_objects_sys[0]);
+	current_sys_index = 1;
+	ensure_screen_created_sys(current_sys_index);
+	lv_screen_load_anim(*screen_objects_sys[current_sys_index], LV_SCREEN_LOAD_ANIM_FADE_IN, 200, 0, false);
+	attach_gesture(*screen_objects_sys[current_sys_index]);
+}
+
+void navigation_manager_goto_sys1(void)
+{
+	if(current_context != NAV_CONTEXT_OVERLAY_SYSTEM || current_sys_index != 1)
+	{
+		return;
+	}
+	detach_gesture(*screen_objects_sys[1]);
+	current_sys_index = 0;
+	ensure_screen_created_sys(current_sys_index);
+	lv_screen_load_anim(*screen_objects_sys[current_sys_index], LV_SCREEN_LOAD_ANIM_MOVE_RIGHT, 200, 0, false);
+	attach_gesture(*screen_objects_sys[current_sys_index]);
 }

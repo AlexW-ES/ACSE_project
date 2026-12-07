@@ -1,2 +1,0 @@
-../Core/Src/lvgl_port_display.c:20:13:disp_flush	1
-../Core/Src/lvgl_port_display.c:38:6:lvgl_display_init	1

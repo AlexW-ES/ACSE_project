@@ -21,5 +21,8 @@ const uint8_t* gps_uart_get_ready_buffer(uint16_t *out_length);
 void gps_uart_init(osThreadId_t gps_task_handle);
 bool gps_uart_pop_byte(uint8_t *out);
 
+void gps_uart_rx_event(UART_HandleTypeDef *huart, uint16_t size);
+void gps_uart_error(UART_HandleTypeDef *huart);
+
 
 #endif /* INC_GPS_UART_H_ */
