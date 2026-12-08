@@ -68,7 +68,7 @@ ACSE_project/
 └── project_ACSE_V1.1.ioc           # STM32CubeMX pinout & peripheral configuration
 ```
 
-🗺️ Status Roadmap
+## 🗺️ Status Roadmap
 
 [✅] Stage 1: Selection of the hardware components
 
